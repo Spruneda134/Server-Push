@@ -17,6 +17,20 @@ app.get("/valves", function (req, res) {
   res.json({ data: valves.map(v => ({...v, pressure: Math.floor(Math.random() * 1000)})) });
 });
 
+app.get("/valves_push", function (req, res) {
+res.writeHead(200, {
+  "Connection": "keep-alive",
+  "Content-type": "text/event-stream",
+  "Cache-Control": "no-cache"
+});
+
+
+setInterval(() => {
+  res.write("data: " + JSON.stringify(valves.map(v => ({...v, pressure: Math.floor(Math.random() * 1000)}))));
+  res.write("\n\n");
+}, 3000);
+
+});
 
 
 
